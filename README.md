@@ -50,9 +50,9 @@
 
 ## 致谢
 
-- [rainbow-popsicle/bbk_h3000s_fixed-kernel](https://github.com/rainbow-popsicle/bbk_h3000s_fixed-kernel)：修复内核
+- [Haoduo9/android_kernel_bbk_h3000s](https://github.com/Haoduo9/android_kernel_bbk_h3000s)：内核源码树
+- [rainbow-popsicle/bbk_h3000s_fixed-kernel](https://github.com/rainbow-popsicle/bbk_h3000s_fixed-kernel)：修复内核与面板分析
 - 酷安 @小六六：LineageOS 15.1 原包
-- [Abobo7](https://github.com/Abobo7)：小米平板 3 的 LineageOS 17.1 与内核
 
 ## 许可
 
