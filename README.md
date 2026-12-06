@@ -50,9 +50,8 @@
 
 ## 致谢
 
-- [Haoduo9/android_kernel_bbk_h3000s](https://github.com/Haoduo9/android_kernel_bbk_h3000s)：内核源码树
-- [rainbow-popsicle/bbk_h3000s_fixed-kernel](https://github.com/rainbow-popsicle/bbk_h3000s_fixed-kernel)：修复内核与面板分析
-- 酷安 @小六六：LineageOS 15.1 原包
+- https://github.com/Haoduo9/bbk_s3pro_flashtools_and_boot
+- https://github.com/rainbow-popsicle/bbk_h3000s_fixed-kernel
 
 ## 许可
 
