@@ -8,8 +8,8 @@
 
 | 分支 | 基座 | 结果 |
 |---|---|---|
+| **14.1**（Android 7.1） | 小米平板 3 的 LineageOS 14.1 | 最早做到日常可用的分支：Wi-Fi、蓝牙、亮度、电源键全通；输入法与部分应用的兼容性不如 15.1 |
 | **15.1**（Android 8.1） | 小米平板 3 的 LineageOS 15.1 | **保留分支**。能开机进桌面；Wi-Fi、外放与麦克风、手动亮度、电源键、底部虚拟键、电量显示可用 |
-| **14.1**（Android 7.1） | 同上 | 最早做到日常可用的分支：Wi-Fi、蓝牙、亮度、电源键全通；输入法与部分应用的兼容性不如 15.1 |
 | **Android 10**（17.1） | 小米平板 3 的 LineageOS 17.1 | **已放弃**。能开机进桌面，但 Wi-Fi 与蓝牙（用户态是博通栈）、视频解码（OMX 一开即内核 data abort）、文件管理（`vold` 只走 sdcardfs）都没有可行解 |
 
 ## 15.1 现状
@@ -50,10 +50,9 @@
 
 ## 致谢
 
-- [rainbow-popsicle/bbk_h3000s_fixed-kernel](https://github.com/rainbow-popsicle/bbk_h3000s_fixed-kernel)：内核补丁与面板分析
-- 小六六、momeijintan：提供基于小米平板 3 的 LineageOS 15.1 原包
-- Abobo7：小米平板 3 的 LineageOS 17.1
-- LineageOS / AOSP / PowerVR DDK 1.7
+- [rainbow-popsicle/bbk_h3000s_fixed-kernel](https://github.com/rainbow-popsicle/bbk_h3000s_fixed-kernel)：修复内核
+- 酷安 @小六六：LineageOS 15.1 原包
+- [Abobo7](https://github.com/Abobo7)：小米平板 3 的 LineageOS 17.1 与内核
 
 ## 许可
 
