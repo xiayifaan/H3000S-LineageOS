@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.tb.toolbox"
+    android:versionCode="1440"
+    android:versionName="1.4.4">
+
+    <queries>
+        <package android:name="com.topjohnwu.magisk" />
+        <package android:name="io.github.vvb2060.magisk" />
+        <package android:name="me.weishu.kernelsu" />
+        <package android:name="com.rifsxd.ksunext" />
+        <package android:name="me.bmax.apatch" />
+        <package android:name="com.sukisu.ultra" />
+        <package android:name="com.sukisu.nova" />
+        <package android:name="eu.chainfire.supersu" />
+        <package android:name="com.noshufou.android.su" />
+        <package android:name="com.koushikdutta.superuser" />
+        <package android:name="com.thirdparty.superuser" />
+        <package android:name="com.yellowes.su" />
+        <package android:name="com.kingroot.kinguser" />
+        <package android:name="com.google.android.gms" />
+        <package android:name="com.android.vending" />
+        <package android:name="com.google.android.gsf" />
+        <package android:name="com.google.android.webview" />
+        <package android:name="com.android.webview" />
+        <package android:name="com.android.chrome" />
+    </queries>
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="26" />
+
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+
+        <meta-data
+            android:name="moe.shizuku.client.V3_SUPPORT"
+            android:value="true" />
+
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="com.tb.toolbox.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <service
+            android:name="com.tb.toolbox.PowerMenuService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/power_menu_service" />
+        </service>
+
+        <activity
+            android:name="com.tb.toolbox.HomeAct"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.tb.toolbox.SettingsAct"
+            android:exported="false"
+            android:label="@string/app_name" />
+
+        <activity
+            android:name="com.tb.toolbox.BattAct"
+            android:exported="false"
+            android:label="@string/app_name" />
+
+        <activity
+            android:name="com.tb.toolbox.PermAct"
+            android:exported="false"
+            android:label="@string/app_name" />
+
+        <service
+            android:name="com.tb.toolbox.BattOverlay"
+            android:exported="true" />
+
+        <activity
+            android:name="com.tb.toolbox.Starter"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <receiver
+            android:name="com.tb.toolbox.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <activity android:name="com.tb.toolbox.CpuAct" android:exported="false" />
+        <activity android:name="com.tb.toolbox.TestAct" android:exported="false" />
+        <activity android:name="com.tb.toolbox.ToolAct" android:exported="false" />
+
+        <activity
+            android:name="com.tb.toolbox.HardwareAct"
+            android:exported="false"
+            android:label="@string/app_name" />
+    </application>
+</manifest>

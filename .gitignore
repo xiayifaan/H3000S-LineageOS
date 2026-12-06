@@ -1,0 +1,33 @@
+# 镜像 / 固件 / 大型二进制：不进仓库
+*.img
+*.bin
+*.mbn
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.gz
+*.xz
+*.lzma
+*.br
+
+# 构建产物
+build/
+*.apk
+*.class
+*.dex
+*.jar
+__pycache__/
+*.pyc
+
+# 日志与抓取
+*.log
+*.txt.bak
+logcat*
+dmesg*
+last_kmsg*
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
