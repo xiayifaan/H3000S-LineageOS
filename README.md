@@ -50,8 +50,8 @@
 
 ## 致谢
 
-- https://github.com/Haoduo9/bbk_s3pro_flashtools_and_boot
-- https://github.com/rainbow-popsicle/bbk_h3000s_fixed-kernel
+- Haoduo9：https://github.com/Haoduo9/bbk_s3pro_flashtools_and_boot
+- rainbow-popsicle：https://github.com/rainbow-popsicle/bbk_h3000s_fixed-kernel
 
 ## 许可
 
