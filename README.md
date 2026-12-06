@@ -1,87 +1,52 @@
-<p align="center">
-  <img src="screenshots/01-desktop.jpg" width="180">
-  <img src="screenshots/04-toolbox.jpg" width="180">
-  <img src="screenshots/03-cpu.jpg" width="180">
-  <img src="screenshots/02-battery.jpg" width="180">
-</p>
+# H3000S-LineageOS
 
-<h1 align="center">把步步高家教机刷成 LineageOS</h1>
+步步高家教机 S3 Pro（**H3000S**，MediaTek MT8176 + PowerVR GX6250，2 GB RAM，9.7" 2048×1536）的移植记录与工具链。
 
-<p align="center">
-一台 2018 年的学习平板，原厂系统什么都不能装。<br>
-现在它跑 Android 8.1，能装 APK、能上网、能用触屏手势。
-</p>
+原厂系统是 Android 7.0（StudyOS），本仓库记录把它换成 **LineageOS 15.1（Android 8.1）** 的过程、脚本，以及期间自写的系统信息 App。
 
----
+> **本仓库不包含任何厂商固件、原厂 ROM、LineageOS 镜像或刷机包。**
+> 所有 `.img` / `.zip` 都在 `.gitignore` 里；镜像本体通过 Releases 或外部网盘分发，附 SHA256。
 
-## 一句话
+## 状态
 
-**设备**：步步高 S3 Pro（H3000S），联发科 MT8176 + PowerVR GX6250，2 GB 内存，9.7 寸 2048×1536。
-**系统**：LineageOS 15.1（Android 8.1），底子是小米平板 3（`cappu`）的移植包，我把它搬到这台机器上并逐个修硬件。
-
-## 现在什么能用
-
-| 能用 | 不能用 |
+| | |
 |---|---|
-| 开机、中文、装 App | Wi-Fi 热点 / 蓝牙 |
-| 声音（外放 + 麦克风） | 3.5 mm 耳机检测 |
-| 屏幕亮度、息屏不睡死 | 自动亮度、指纹、手电筒 |
-| 电源键、底部手势 | 指纹支付 / 部分银行 App |
-| 电量与充电显示 | 录屏、部分视频硬解 |
-| 相机（部分） | GPS |
+| 当前基线 | `system15-fix34.img`（2,684,354,560 B，sha256 `6767e6291b93fa6d0d57776681e5000b428b5d6b60cdf92ba3acf4d428c22b36`） |
+| 引导镜像 | `boot15-v19.img`（8,860,458 B） |
+| 内核 | 第三方修复内核（MTK 3.18.x，GitHub Actions 自编），非完整源码 |
+| 能用 | 开机、中文界面、Wi-Fi、外放与麦克风、手动亮度、电源键、底部虚拟键、电量显示、第三方 App 安装与运行时权限 |
+| 不能用 | 蓝牙（缺 64 位厂商库）、GPS（framework 写死 + 无 GNSS HAL）、相机、FM、录屏/部分硬解、自动亮度与光感、指纹、手电筒、有线耳机检测 |
+| 已知问题 | 见 [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md) |
 
-后面那列的「不能用」我基本都查清了原因，也都写在该不该修、要改哪一层里——在 [`docs/已知问题.md`](docs/已知问题.md)。
+`docs/STATE.md` 是 2026-11-21 的快照，里面写的「14.1 更适合日用 / 15.1 声音不通」是当时的结论；后续版本已经修掉声音，两个镜像都保留。
 
-## 想自己刷一台？
-
-**需要**：Windows、一根数据线、一份原厂救砖包（7.0）、一份小米平板 3 的 LineageOS 15.1 移植包。**约两小时**，中途会失败几次，但刷坏了能救回来（救砖包能救）。
-
-**大致流程**：
-
-1. 解包原厂 `system.img`（sparse），用 `tools/androidfs.py` 只读遍历、按块就地改，不重建文件系统
-2. 按 `docs/` 里的清单替换 / 新增文件（图形、音频、按键、Wi-Fi 相关）
-3. 用 `scripts/` 重打包 `boot.img`（只换 ramdisk，内核不动）
-4. `mk_sparse.py` 转 sparse（**必须 1536 MiB**，否则 32 位 fastboot 会 bad_alloc）
-5. `fastboot flash boot / recovery / system`
-
-细节在 [`docs/移植日志.txt`](docs/移植日志.txt) 和 [`docs/STATE.md`](docs/STATE.md)，两篇都是当时边做边记的，比较啰嗦，但坑都在里面。
-
-## 这堆脚本都在干嘛
+## 目录
 
 | 目录 | 内容 |
 |---|---|
-| `tools/` | 通用工具：ext4/sparse 读写、boot 打包、ARSC、MTK logo。跟这台机器无关，别的移植也能用 |
-| `scripts/` | 15.1 实际在用的制作脚本（造 system.img、改 boot、逐版补丁、校验） |
-| `patches/` | 精简版 `build.prop`、蓝牙冻结、开机自愈脚本 |
-| `apk/` | 「系统工具箱」源码（显示电池/CPU/相机信息、权限管理、手势开关），Java，手工 `aapt2 + d8` 构建 |
-| `tools/a10/` | **已放弃**的 Android 10 尝试，只作为存档（为什么放弃写在 README 末尾） |
-| `docs/` | 移植日志、状态、更新记录、已知问题 |
+| `tools/` | 通用工具：ext4 / sparse 读写、boot 重打包、ARSC、MTK logo。与具体机型无关 |
+| `scripts/` | 15.1 实际使用的构建脚本（造 system.img、改 boot、逐版补丁、校验） |
+| `patches/` | 精简 `build.prop`、蓝牙冻结、开机自愈脚本 |
+| `apk/` | 自写「系统工具箱」源码（电池/CPU/相机信息、权限管理、手势与电源菜单），Java + 手工 `aapt2`/`d8` 构建 |
+| `tools/a10/` | **已放弃**的 Android 10 尝试，仅存档 |
+| `docs/` | 移植要点、HAL 对照、已知问题、变更记录、安装说明 |
 
-## 几个最坑的点（提前说，省你半天）
+## 文档
 
-- **刷完直接进 fastboot** → boot 镜像 header 的 `id` 字段是 32 字节，只写 20 字节会让整个镜像左移 12 字节
-- **system 分区刷不进** → 镜像必须是 1536 MiB 的 sparse
-- **蓝牙一开就崩** → 8.1 要 64 位 `libbt-vendor.so`，联发科只给过 32 位
-- **屏幕亮度乱跳** → MTK 的 AAL 服务要关掉
-- **步步高的通知全被吞** → framework 里只放行自家包名
-
-## 顺便说一句 Android 10
-
-我试过把这台机器升到 Android 10（小米平板 3 的 LineageOS 17.1）。**能开机、能进桌面、能装 App**，但：
-
-- 文件管理器打不开（这版 `vold` 硬走 sdcardfs，没有 FUSE）
-- Wi-Fi 和蓝牙都点不亮（系统里是博通驱动，硬件是联发科）
-- 一播视频就内核崩溃重启（TEE 安全内存申请失败）
-
-所以 `tools/a10/` 里的脚本只当存档，别指望能用。
+- [`docs/PORTING_NOTES.md`](docs/PORTING_NOTES.md) —— 移植方法与关键坑
+- [`docs/HAL_MATRIX.md`](docs/HAL_MATRIX.md) —— 各层用了哪一版厂商库、为什么
+- [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md) —— 按「能修 / 要改内核 / 缺厂商库」分类
+- [`CHANGELOG.md`](CHANGELOG.md) —— 逐版记录
+- [`docs/INSTALL.md`](docs/INSTALL.md) —— 安装说明（**会清数据、可能变砖，风险自负**）
 
 ## 致谢
 
-- [rainbow-popsicle/bbk_h3000s_fixed-kernel](https://github.com/rainbow-popsicle/bbk_h3000s_fixed-kernel)：内核补丁和面板黑屏的分析
-- 小六六、momeijintan：基于 cappu 的 15.1 移植包
+- [rainbow-popsicle/bbk_h3000s_fixed-kernel](https://github.com/rainbow-popsicle/bbk_h3000s_fixed-kernel)：内核补丁与面板分析
+- 小六六、momeijintan：基于小米平板 3（`cappu`）的 15.1 移植
 - Abobo7：小米平板 3 的 LineageOS 17.1
-- LineageOS / AOSP
+- LineageOS / AOSP / PowerVR DDK 1.7
 
 ## 许可
 
-脚本和文档 MIT。文中提到的厂商固件、ROM、镜像版权都归原厂，本仓库不包含。
+本仓库的脚本、文档与 `apk/` 源码为 MIT，见 [`LICENSE`](LICENSE)。
+文中提到的厂商固件、ROM、镜像版权归各自所有者，本仓库不包含也不分发。
